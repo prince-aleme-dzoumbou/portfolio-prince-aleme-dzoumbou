@@ -1,0 +1,1250 @@
+/* ==========================================================
+   1. Variables (colors for the dark and the light theme)
+   Change a color here and the whole site updates.
+   Palette: #1D3557, #457B9D, #A8DADC, #F1FAEE
+   ========================================================== */
+
+/* Dark theme (default) */
+:root,
+[data-theme="dark"] {
+  --color-bg: #0b1626;
+  --color-bg-alt: #0e1c30;
+  --color-card: #132640;
+  --color-card-glass: rgba(19, 38, 64, 0.65);
+  --color-tile-bg: rgba(11, 22, 38, 0.55);
+  --color-input-bg: #0b1626;
+  --color-media-bg: #1d3557;
+  --color-footer-bg: #08111e;
+
+  --color-text: #f1faee;
+  --color-text-muted: #a9bccb;
+
+  /* The ONE accent color: cyan */
+  --color-accent: #a8dadc; /* fills: buttons, badges */
+  --color-accent-text: #a8dadc; /* accent used for text and icons */
+  --color-on-accent: #0b1626; /* text written on an accent fill */
+  --gradient-start: #6aa5c4;
+  --gradient-end: #a8dadc;
+
+  --color-border: rgba(168, 218, 220, 0.14);
+  --color-border-strong: rgba(168, 218, 220, 0.35);
+  --color-number: rgba(168, 218, 220, 0.22);
+  --color-tag-bg: rgba(168, 218, 220, 0.07);
+  --color-header-bg: rgba(11, 22, 38, 0.82);
+  --color-glow: rgba(69, 123, 157, 0.35);
+  --color-error: #ff9d96;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* Light theme */
+[data-theme="light"] {
+  --color-bg: #f1faee;
+  --color-bg-alt: #ffffff;
+  --color-card: #ffffff;
+  --color-card-glass: rgba(255, 255, 255, 0.7);
+  --color-tile-bg: #f1faee;
+  --color-input-bg: #f1faee;
+  --color-media-bg: #d6ecee;
+  --color-footer-bg: #1d3557;
+
+  --color-text: #1d3557;
+  --color-text-muted: #4a5f7a;
+
+  --color-accent: #1d3557;
+  --color-accent-text: #2e6082;
+  --color-on-accent: #f1faee;
+  --gradient-start: #1d3557;
+  --gradient-end: #457b9d;
+
+  --color-border: rgba(29, 53, 87, 0.14);
+  --color-border-strong: rgba(29, 53, 87, 0.3);
+  --color-number: rgba(29, 53, 87, 0.18);
+  --color-tag-bg: rgba(29, 53, 87, 0.06);
+  --color-header-bg: rgba(241, 250, 238, 0.85);
+  --color-glow: rgba(168, 218, 220, 0.7);
+  --color-error: #b3261e;
+  --shadow: 0 8px 24px rgba(29, 53, 87, 0.1);
+}
+
+:root {
+  /* Colors that stay the same in both themes */
+  --color-chip-bg: #1d3557;
+  --color-chip-text: #a8dadc;
+
+  --radius: 16px;
+  --header-height: 72px;
+}
+
+/* ==========================================================
+   2. Base styles
+   ========================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* The "hidden" attribute must always win over display rules below */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: var(--color-accent-text);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  margin: 0 0 0.75rem;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+/* Icons (inline SVG): they take the color of the text around them */
+.icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Visible focus state for keyboard users */
+:focus-visible {
+  outline: 3px solid var(--color-accent-text);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ==========================================================
+   3. Layout helpers
+   ========================================================== */
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.section {
+  padding: 5rem 0;
+}
+
+/* Alternate sections use a slightly different background */
+.section-alt {
+  background: var(--color-bg-alt);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Soft glow in the corner of a section */
+.section-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.section-glow::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -15%;
+  width: 50%;
+  height: 60%;
+  background: radial-gradient(closest-side, var(--color-glow), transparent);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.section-glow > .container {
+  position: relative; /* stays above the glow */
+}
+
+.section-head {
+  margin-bottom: 2.5rem;
+}
+
+/* Big, faded section number (01, 02, 03...) */
+.section-number {
+  margin: 0;
+  font-size: 2.75rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--color-number);
+}
+
+/* clamp(min, ideal, max): the size grows with the screen width */
+.section-title {
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+  letter-spacing: -0.01em;
+  margin-bottom: 0.5rem;
+}
+
+.section-intro {
+  color: var(--color-text-muted);
+  max-width: 60ch;
+  margin: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  padding: 0.75rem 1rem;
+  z-index: 100;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* ==========================================================
+   4. Buttons, cards and tags (reused everywhere)
+   ========================================================== */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: 10px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 6px 20px var(--color-glow);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--color-accent-text);
+  border-color: var(--color-border-strong);
+}
+
+.btn-secondary:hover {
+  border-color: var(--color-accent-text);
+}
+
+.card {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tag {
+  padding: 0.2rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: var(--color-accent-text);
+  border: 1px solid var(--color-border);
+  background: var(--color-tag-bg);
+}
+
+/* Round-corner button with just an icon (theme, menu) */
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  color: var(--color-text);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.icon-button:hover {
+  border-color: var(--color-accent-text);
+}
+
+/* ==========================================================
+   5. Header and navigation (mobile first)
+   ========================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--header-height);
+  background: var(--color-header-bg);
+  border-bottom: 1px solid var(--color-border);
+  backdrop-filter: blur(12px); /* glass effect */
+}
+
+.header-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-right: auto;
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.logo-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--color-chip-bg);
+  color: var(--color-chip-text);
+  font-size: 0.9rem;
+}
+
+/* Hide the long name on very small screens */
+.logo-text {
+  display: none;
+}
+
+.header-cta {
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+}
+
+/* Theme button: sun in dark mode, moon in light mode */
+.icon-moon {
+  display: none;
+}
+
+[data-theme="light"] .icon-sun {
+  display: none;
+}
+
+[data-theme="light"] .icon-moon {
+  display: block;
+}
+
+/* Menu button: "open" icon by default, "close" icon when the menu is open */
+.menu-toggle .icon-close {
+  display: none;
+}
+
+.menu-toggle[aria-expanded="true"] .icon-open {
+  display: none;
+}
+
+.menu-toggle[aria-expanded="true"] .icon-close {
+  display: block;
+}
+
+/* Mobile menu: hidden by default, shown when "main-nav--open" is added */
+.main-nav {
+  display: none;
+  position: absolute;
+  top: var(--header-height);
+  left: 0;
+  right: 0;
+  background: var(--color-bg-alt);
+  border-bottom: 1px solid var(--color-border);
+  padding: 0.5rem 1.25rem 1.25rem;
+}
+
+.main-nav--open {
+  display: block;
+}
+
+.nav-link {
+  position: relative;
+  display: block;
+  padding: 0.75rem 0;
+  color: var(--color-text);
+  text-decoration: none;
+  font-weight: 500;
+  border-bottom: 1px solid var(--color-border);
+  transition: color 0.2s, opacity 0.2s;
+}
+
+.nav-link:hover,
+.nav-link--active {
+  color: var(--color-accent-text);
+}
+
+/* Reading progress bar (width is set by main.js) */
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 3px;
+  width: 0;
+  background: var(--color-accent-text);
+}
+
+/* ==========================================================
+   6. Hero
+   ========================================================== */
+.hero {
+  position: relative;
+  padding: 3.5rem 0 5rem;
+  overflow: hidden; /* keeps the glow inside the section */
+}
+
+/* Soft glow in the background */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 70%;
+  height: 120%;
+  /* closest-side: the glow fades out before the edge of its box (no hard line) */
+  background: radial-gradient(closest-side, var(--color-glow), transparent);
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative; /* above the glow */
+  display: grid;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.hero-eyebrow {
+  margin: 0 0 1rem;
+  font-weight: 600;
+  color: var(--color-accent-text);
+}
+
+.hero h1 {
+  font-size: clamp(2.3rem, 1.5rem + 3.5vw, 3.8rem);
+  letter-spacing: -0.02em;
+}
+
+/* Colored words in the title */
+.accent-text {
+  color: var(--color-accent-text); /* fallback for old browsers */
+  background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-description {
+  color: var(--color-text-muted);
+  max-width: 55ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1.75rem 0;
+}
+
+.social-list {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-text);
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.social-link:hover {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  transform: translateY(-2px);
+}
+
+/* Photo + floating cards */
+.hero-visual {
+  position: relative;
+  width: min(100%, 300px);
+  margin: 0 auto;
+}
+
+.hero-photo {
+  aspect-ratio: 6 / 7;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--color-border-strong);
+  box-shadow: var(--shadow);
+  background: var(--color-card);
+}
+
+.hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-placeholder {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-accent-text);
+  font-size: 0.9rem;
+}
+
+/* Floating glass cards */
+.float-card {
+  position: absolute;
+  background: var(--color-card-glass);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  font-size: 0.8rem;
+  animation: float 6s ease-in-out infinite;
+}
+
+.float-code {
+  display: none; /* shown on larger screens only */
+  top: 8%;
+  left: -3rem;
+  padding: 0.75rem 1rem;
+}
+
+.float-code pre {
+  margin: 0;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--color-accent-text);
+}
+
+.code-dots {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 0.5rem;
+}
+
+.code-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-border-strong);
+}
+
+.float-badge {
+  bottom: 6%;
+  left: 50%;
+  translate: -50% 0; /* centers the badge (transform is used by the animation) */
+  padding: 0.5rem 1rem;
+  white-space: nowrap;
+  color: var(--color-text);
+  animation-delay: -3s;
+}
+
+/* ==========================================================
+   7. About (bento grid)
+   ========================================================== */
+.bento {
+  display: grid;
+  gap: 1rem;
+}
+
+.bento-card {
+  padding: 1.5rem;
+}
+
+.bento-card p:last-child {
+  margin-bottom: 0;
+}
+
+.bento-card p {
+  color: var(--color-text-muted);
+}
+
+.bento-label {
+  margin: 0 0 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent-text) !important;
+}
+
+/* The main card uses the glass effect */
+.bento-story {
+  background: var(--color-card-glass);
+  backdrop-filter: blur(12px);
+}
+
+/* Three real numbers in a row, separated by thin lines */
+.stats {
+  display: flex;
+}
+
+.stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0 1rem;
+  border-left: 1px solid var(--color-border-strong);
+}
+
+.stat:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.stat strong {
+  font-size: 1.9rem;
+  line-height: 1.2;
+  color: var(--color-accent-text);
+}
+
+.stat span {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================
+   8. Skills (bento grid with tiles)
+   ========================================================== */
+.skills-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.skill-card {
+  padding: 1.5rem;
+}
+
+.skill-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.skill-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.skill-tile {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.7rem 1rem;
+  background: var(--color-tile-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  font-weight: 500;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.skill-tile:hover {
+  border-color: var(--color-accent-text);
+  transform: translateX(4px);
+}
+
+.skill-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 0.4rem;
+  border-radius: 10px;
+  background: var(--color-chip-bg);
+  color: var(--color-chip-text);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* Skills still being learned: dashed outline */
+.skill-card--learning {
+  border-style: dashed;
+  border-color: var(--color-border-strong);
+}
+
+.skill-tile--learning {
+  background: transparent;
+  border-style: dashed;
+  border-color: var(--color-border-strong);
+}
+
+/* ==========================================================
+   9. Projects
+   ========================================================== */
+.projects-grid {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-accent-text);
+  box-shadow: 0 12px 30px var(--color-glow);
+}
+
+.project-media {
+  aspect-ratio: 16 / 9;
+  background: var(--color-media-bg);
+}
+
+.project-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.image-placeholder {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-accent-text);
+  font-size: 0.9rem;
+}
+
+.project-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+  padding: 1.5rem;
+}
+
+.project-body p {
+  color: var(--color-text-muted);
+}
+
+.project-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.project-heading h3 {
+  font-size: 1.2rem;
+}
+
+.status-badge {
+  flex-shrink: 0;
+  padding: 0.15rem 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.project-link {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.project-link--disabled {
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+/* ==========================================================
+   10. Learning journey (vertical timeline)
+   ========================================================== */
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+  padding-left: 2rem;
+  max-width: 720px;
+}
+
+/* The vertical line */
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--color-border-strong);
+}
+
+.timeline-item {
+  position: relative;
+  padding: 1.25rem 1.5rem;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+/* The dot on the line */
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -2rem;
+  top: 1.45rem;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-accent-text);
+  border: 3px solid var(--color-bg-alt);
+}
+
+.timeline-item h3 {
+  font-size: 1.1rem;
+}
+
+.timeline-item p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================
+   11. Contact
+   ========================================================== */
+.contact-grid {
+  display: grid;
+  gap: 2rem;
+}
+
+.contact-list {
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+}
+
+.contact-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--color-accent-text);
+  overflow-wrap: anywhere;
+}
+
+.contact-list span {
+  color: var(--color-text);
+}
+
+.contact-form {
+  padding: 1.75rem;
+}
+
+.form-notice {
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  border-left: 4px solid var(--color-accent-text);
+  background: var(--color-tag-bg);
+  border-radius: 6px;
+  color: var(--color-text-muted);
+}
+
+.form-field {
+  margin-bottom: 1rem;
+}
+
+.form-field label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font: inherit;
+  color: var(--color-text);
+  background: var(--color-input-bg);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 10px;
+  transition: border-color 0.2s;
+}
+
+.form-field input:hover,
+.form-field textarea:hover {
+  border-color: var(--color-accent-text);
+}
+
+.form-field textarea {
+  resize: vertical;
+}
+
+/* JavaScript adds aria-invalid="true" when a field has an error */
+.form-field [aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+.field-error {
+  min-height: 1.4rem; /* keeps the layout stable when an error appears */
+  margin: 0.3rem 0 0;
+  font-size: 0.9rem;
+  color: var(--color-error);
+}
+
+.form-success {
+  margin: 1.25rem 0 0;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  background: var(--color-tag-bg);
+  color: var(--color-accent-text);
+}
+
+/* ==========================================================
+   12. Footer (dark in both themes)
+   ========================================================== */
+.site-footer {
+  padding: 2.5rem 0;
+  background: var(--color-footer-bg);
+  color: #f1faee;
+}
+
+.footer-inner {
+  display: grid;
+  gap: 1.5rem;
+  justify-items: start;
+}
+
+.footer-inner p {
+  margin: 0;
+  color: #c3d4dc;
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+.footer-nav a {
+  color: #f1faee;
+  text-decoration: none;
+}
+
+.footer-nav a:hover {
+  color: #a8dadc;
+  text-decoration: underline;
+}
+
+.site-footer .social-link {
+  color: #f1faee;
+  border-color: rgba(241, 250, 238, 0.3);
+}
+
+.site-footer .social-link:hover {
+  background: #a8dadc;
+  color: #0b1626;
+}
+
+.site-footer :focus-visible {
+  outline-color: #a8dadc;
+}
+
+/* ==========================================================
+   13. Animations
+   ========================================================== */
+
+/* The hero appears when the page loads */
+.hero-text,
+.hero-visual {
+  animation: fade-up 0.8s ease both;
+}
+
+.hero-visual {
+  animation-delay: 0.15s;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Floating cards go up and down slowly */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Scroll reveal: elements are hidden ONLY if JavaScript works (class "js"),
+   then main.js adds "reveal--visible" when they enter the screen. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.js .reveal.reveal--visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Small delay between cards of the same grid */
+.projects-grid .reveal:nth-child(2),
+.skills-grid .reveal:nth-child(2),
+.bento .reveal:nth-child(2) {
+  transition-delay: 0.1s;
+}
+
+.projects-grid .reveal:nth-child(3),
+.skills-grid .reveal:nth-child(3),
+.bento .reveal:nth-child(3) {
+  transition-delay: 0.2s;
+}
+
+/* People who prefer less motion: no animation at all */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ==========================================================
+   14. Larger screens (tablet and up)
+   ========================================================== */
+@media (min-width: 640px) {
+  .logo-text {
+    display: inline;
+  }
+
+  .float-code {
+    display: block;
+  }
+
+  /* About: 2 columns */
+  .bento {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .bento-story,
+  .bento-education,
+  .bento-stats {
+    grid-column: span 2;
+  }
+
+  /* Skills: 2 columns */
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .skill-card--frontend {
+    grid-column: span 2;
+  }
+
+  .skill-card--frontend .skill-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .section {
+    padding: 6.5rem 0;
+  }
+
+  /* Desktop navigation: always visible, no hamburger button */
+  .menu-toggle {
+    display: none;
+  }
+
+  .logo {
+    margin-right: 0;
+  }
+
+  .main-nav {
+    display: block;
+    position: static;
+    margin-left: auto;
+    background: none;
+    border: 0;
+    padding: 0;
+  }
+
+  .nav-list {
+    display: flex;
+    gap: 1.75rem;
+  }
+
+  .nav-link {
+    padding: 0.25rem 0;
+    border-bottom: 0;
+  }
+
+  /* Animated underline under the active link */
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 2px;
+    background: var(--color-accent-text);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+  }
+
+  .nav-link:hover::after,
+  .nav-link--active::after {
+    transform: scaleX(1);
+  }
+
+  /* Modern CSS: when one link is hovered, the others fade a little.
+     Browsers without :has() simply ignore this rule. */
+  .nav-list:has(.nav-link:hover) .nav-link:not(:hover) {
+    opacity: 0.6;
+  }
+
+  .header-cta {
+    margin-left: 0.5rem;
+  }
+
+  .hero-inner {
+    grid-template-columns: 1.2fr 1fr;
+  }
+
+  .hero-visual {
+    width: min(100%, 340px);
+    margin: 0 auto 0 3rem;
+  }
+
+  /* About: 4 columns */
+  .bento {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .bento-story {
+    grid-row: span 2;
+  }
+
+  .bento-stats {
+    grid-column: span 4;
+  }
+
+  /* Skills: 3 columns */
+  .skills-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .skill-card--frontend {
+    grid-column: span 2;
+  }
+
+  .skill-card--learning {
+    grid-column: span 3;
+  }
+
+  .skill-card--learning .skill-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr 1.4fr;
+    gap: 3rem;
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    justify-items: stretch;
+  }
+}

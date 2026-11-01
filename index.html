@@ -1,46 +1,591 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Frontend Developer Portfolio | Prince Aleme Dzoumbou</title>
-    <link rel="icon" type="image/jpg" href="images/logo-head.jpg"></head>
-    <link rel="stylesheet" href="css/styles.css">
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prince Alème Dzoumbou | Junior Frontend Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Prince Alème Dzoumbou, Junior Frontend Developer from the Republic of the Congo. Clean, responsive and accessible websites."
+    />
+    <meta name="theme-color" content="#0b1626" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Open Graph and Twitter (used when the link is shared) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Prince Alème Dzoumbou | Junior Frontend Developer" />
+    <meta
+      property="og:description"
+      content="Clean, responsive and accessible websites built with HTML, CSS and JavaScript."
+    />
+    <meta name="twitter:card" content="summary" />
+    <!-- TODO after deployment: add og:url and og:image with your real website address -->
 
-    <meta name="description" content="Prince Aleme Dzoumbou is a Frontend Developer with a passion for creating beautiful and functional websites.">
-    <meta name="keywords" content="Frontend Developer, Portfolio, Prince Aleme Dzoumbou, Web Development, HTML, CSS, JavaScript">
-<body>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
-    <header>
-        
-        <nav class="navbar">
+    <!-- Runs before the page is drawn: chooses the theme (avoids a white flash)
+         and tells the CSS that JavaScript works. -->
+    <script>
+      (function () {
+        // true  = first visit follows the visitor's computer (light or dark)
+        // false = first visit is always dark
+        var followSystemTheme = true;
 
-            <div class="logo">
-            <a href="#home">Prince Aleme Dzoumbou</a>
-            </div>
+        var theme = "dark";
+        try {
+          var saved = localStorage.getItem("theme");
+          if (saved === "light" || saved === "dark") {
+            theme = saved; // the visitor already chose with the button
+          } else if (followSystemTheme && window.matchMedia("(prefers-color-scheme: light)").matches) {
+            theme = "light";
+          }
+        } catch (error) {
+          // localStorage can be blocked: we keep the dark theme
+        }
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.classList.add("js");
+      })();
+    </script>
 
-            <div class="nav-menu">
-                
-                <ul>
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
 
-                <a href="chemin/vers/cv.pdf" class="btn-cv" download>DOWNLOAD CV</a>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
+    <!-- ================= HEADER ================= -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#home" class="logo" aria-label="Prince Alème Dzoumbou, home">
+          <span class="logo-mark" aria-hidden="true">PA</span>
+          <span class="logo-text">Prince Alème Dzoumbou</span>
+        </a>
 
-            </div>
-
-
+        <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+          <ul class="nav-list">
+            <li><a href="#home" class="nav-link">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#skills" class="nav-link">Skills</a></li>
+            <li><a href="#projects" class="nav-link">Projects</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+          </ul>
         </nav>
 
+        <!-- Light / dark theme button -->
+        <button type="button" id="theme-toggle" class="icon-button" aria-label="Switch to light theme">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+
+        <a href="#contact" class="btn btn-primary header-cta">Contact Me</a>
+
+        <!-- Hamburger button (only visible on small screens) -->
+        <button
+          type="button"
+          id="menu-toggle"
+          class="icon-button menu-toggle"
+          aria-expanded="false"
+          aria-controls="main-nav"
+          aria-label="Open menu"
+        >
+          <svg class="icon icon-open" viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="5" y1="5" x2="19" y2="19" />
+            <line x1="19" y1="5" x2="5" y2="19" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Thin bar that shows how far the page is scrolled -->
+      <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
     </header>
-    
-</body>
+
+    <main id="main-content">
+      <!-- ================= HERO ================= -->
+      <section id="home" class="hero" aria-labelledby="hero-title">
+        <div class="container hero-inner">
+          <div class="hero-text">
+            <p class="hero-eyebrow">Hello, I'm Prince Alème Dzoumbou</p>
+            <h1 id="hero-title">
+              Crafting <span class="accent-text">clean, responsive</span> web
+              experiences.
+            </h1>
+            <p class="hero-description">
+              I'm a Junior Frontend Developer. I build clean, responsive and
+              accessible websites with HTML, CSS and JavaScript, and I'm
+              learning React. I'm studying Software Development with
+              BYU-Idaho / BYU-Pathway Worldwide.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#projects" class="btn btn-primary">View My Projects</a>
+              <a href="#contact" class="btn btn-secondary">Contact Me</a>
+            </div>
+
+            <ul class="social-list" aria-label="Social links">
+              <li>
+                <a
+                  href="https://github.com/prince-aleme-dzoumbou"
+                  class="social-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub profile (opens in a new tab)"
+                >
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://linkedin.com/in/princedzoumbou"
+                  class="social-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn profile (opens in a new tab)"
+                >
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                    <rect x="2" y="9" width="4" height="12" />
+                    <circle cx="4" cy="4" r="2" />
+                  </svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="hero-visual">
+            <!-- If portrait.jpg is missing, main.js shows the placeholder below -->
+            <div class="hero-photo">
+              <img
+                src="images/portrait.jpg"
+                alt="Portrait of Prince Alème Dzoumbou"
+                width="360"
+                height="420"
+                data-fallback
+              />
+              <div class="photo-placeholder" hidden>Profile photo</div>
+            </div>
+
+            <!-- Decorative cards (hidden from screen readers) -->
+            <div class="float-card float-code" aria-hidden="true">
+              <span class="code-dots"><i></i><i></i><i></i></span>
+              <pre><code>const developer = {
+  name: "Prince",
+  learning: "React",
+};</code></pre>
+            </div>
+
+            <div class="float-card float-badge" aria-hidden="true">
+              HTML · CSS · JavaScript · React
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= ABOUT (bento grid) ================= -->
+      <section id="about" class="section section-glow" aria-labelledby="about-title">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="section-number" aria-hidden="true">01</p>
+            <h2 id="about-title" class="section-title">About Me</h2>
+          </div>
+
+          <div class="bento">
+            <article class="card bento-card bento-story reveal">
+              <p class="bento-label">My story</p>
+              <p>
+                I'm Prince Alème Dzoumbou, a Junior Frontend Developer from the
+                Republic of the Congo. I'm developing my skills in frontend
+                development and software development through my studies at
+                BYU-Idaho and through personal projects.
+              </p>
+              <p>
+                I enjoy turning ideas into clear, responsive and accessible web
+                pages. Right now I'm strengthening my foundations in HTML, CSS
+                and JavaScript while learning React, and I'm looking for
+                opportunities to keep learning and grow as a developer.
+              </p>
+            </article>
+
+            <article class="card bento-card bento-education reveal">
+              <p class="bento-label">Education</p>
+              <p>Software Development, BYU-Idaho / BYU-Pathway Worldwide</p>
+            </article>
+
+            <article class="card bento-card bento-interests reveal">
+              <p class="bento-label">Interests</p>
+              <p>Frontend, responsive design, accessibility</p>
+            </article>
+
+            <article class="card bento-card bento-location reveal">
+              <p class="bento-label">Location</p>
+              <p>Republic of the Congo</p>
+            </article>
+
+            <!-- Real numbers only: they match the projects and skills below -->
+            <article class="card bento-card bento-stats reveal">
+              <ul class="stats">
+                <li class="stat">
+                  <strong>3</strong>
+                  <span>Projects built</span>
+                </li>
+                <li class="stat">
+                  <strong>4</strong>
+                  <span>Core technologies</span>
+                </li>
+                <li class="stat">
+                  <strong>1</strong>
+                  <span>Degree in progress</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SKILLS (bento grid) ================= -->
+      <section id="skills" class="section section-alt" aria-labelledby="skills-title">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="section-number" aria-hidden="true">02</p>
+            <h2 id="skills-title" class="section-title">Skills</h2>
+            <p class="section-intro">
+              The technologies I use, and the ones I'm still learning.
+            </p>
+          </div>
+
+          <div class="skills-grid">
+            <article class="card skill-card skill-card--frontend reveal">
+              <h3>Frontend</h3>
+              <ul class="skill-list">
+                <li class="skill-tile"><span class="skill-icon" aria-hidden="true">H5</span>HTML5</li>
+                <li class="skill-tile"><span class="skill-icon" aria-hidden="true">C3</span>CSS3</li>
+                <li class="skill-tile"><span class="skill-icon" aria-hidden="true">JS</span>JavaScript</li>
+                <li class="skill-tile"><span class="skill-icon" aria-hidden="true">Re</span>React</li>
+              </ul>
+            </article>
+
+            <article class="card skill-card skill-card--tools reveal">
+              <h3>Tools</h3>
+              <ul class="skill-list">
+                <li class="skill-tile"><span class="skill-icon" aria-hidden="true">Gi</span>Git</li>
+                <li class="skill-tile"><span class="skill-icon" aria-hidden="true">GH</span>GitHub</li>
+                <li class="skill-tile"><span class="skill-icon" aria-hidden="true">VS</span>Visual Studio Code</li>
+              </ul>
+            </article>
+
+            <!-- Dashed tiles = skills I am still learning -->
+            <article class="card skill-card skill-card--learning reveal">
+              <h3>Currently Learning</h3>
+              <ul class="skill-list">
+                <li class="skill-tile skill-tile--learning"><span class="skill-icon" aria-hidden="true">RD</span>Responsive Web Design</li>
+                <li class="skill-tile skill-tile--learning"><span class="skill-icon" aria-hidden="true">A11y</span>Web Accessibility</li>
+                <li class="skill-tile skill-tile--learning"><span class="skill-icon" aria-hidden="true">Re</span>React Development</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PROJECTS ================= -->
+      <section id="projects" class="section" aria-labelledby="projects-title">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="section-number" aria-hidden="true">03</p>
+            <h2 id="projects-title" class="section-title">Projects</h2>
+            <p class="section-intro">
+              A selection of the websites I've built while learning web development.
+            </p>
+          </div>
+
+          <div class="projects-grid">
+            <!-- ===== Project 1 ===== -->
+            <!-- To add a project: copy one <article> and change the text. -->
+            <article class="card project-card reveal">
+              <div class="project-media">
+                <img
+                  src="images/portfolio.png"
+                  alt="Screenshot of the Personal Portfolio website"
+                  width="640"
+                  height="360"
+                  loading="lazy"
+                  data-fallback
+                />
+                <div class="image-placeholder" hidden>Screenshot coming soon</div>
+              </div>
+              <div class="project-body">
+                <div class="project-heading">
+                  <h3>Personal Portfolio</h3>
+                  <span class="status-badge">In progress</span>
+                </div>
+                <p>
+                  A personal portfolio presenting my profile, skills and
+                  development projects.
+                </p>
+                <ul class="tag-list" aria-label="Technologies used in Personal Portfolio">
+                  <li class="tag">HTML</li>
+                  <li class="tag">CSS</li>
+                  <li class="tag">JavaScript</li>
+                  <li class="tag">React</li>
+                </ul>
+                <!-- TODO: replace the two <span> with <a href="..."> when the real links exist -->
+                <div class="project-links">
+                  <span class="project-link project-link--disabled">Repository coming soon</span>
+                  <span class="project-link project-link--disabled">Demo coming soon</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- ===== Project 2 ===== -->
+            <article class="card project-card reveal">
+              <div class="project-media">
+                <img
+                  src="images/rams-perfumes.png"
+                  alt="Screenshot of the R'AMS Perfumes website"
+                  width="640"
+                  height="360"
+                  loading="lazy"
+                  data-fallback
+                />
+                <div class="image-placeholder" hidden>Screenshot coming soon</div>
+              </div>
+              <div class="project-body">
+                <div class="project-heading">
+                  <h3>R'AMS Perfumes Website</h3>
+                  <span class="status-badge">Completed</span>
+                </div>
+                <p>
+                  A premium perfume business website with a modern luxury visual
+                  identity.
+                </p>
+                <ul class="tag-list" aria-label="Technologies used in R'AMS Perfumes Website">
+                  <li class="tag">HTML</li>
+                  <li class="tag">CSS</li>
+                  <li class="tag">JavaScript</li>
+                </ul>
+                <div class="project-links">
+                  <span class="project-link project-link--disabled">Repository coming soon</span>
+                  <span class="project-link project-link--disabled">Demo coming soon</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- ===== Project 3 ===== -->
+            <article class="card project-card reveal">
+              <div class="project-media">
+                <img
+                  src="images/rafting.png"
+                  alt="Screenshot of the Rafting website"
+                  width="640"
+                  height="360"
+                  loading="lazy"
+                  data-fallback
+                />
+                <div class="image-placeholder" hidden>Screenshot coming soon</div>
+              </div>
+              <div class="project-body">
+                <div class="project-heading">
+                  <h3>Rafting Website</h3>
+                  <span class="status-badge">Learning project</span>
+                </div>
+                <p>
+                  A responsive website created as part of my web development
+                  learning journey.
+                </p>
+                <ul class="tag-list" aria-label="Technologies used in Rafting Website">
+                  <li class="tag">HTML</li>
+                  <li class="tag">CSS</li>
+                </ul>
+                <div class="project-links">
+                  <span class="project-link project-link--disabled">Repository coming soon</span>
+                  <span class="project-link project-link--disabled">Demo coming soon</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= LEARNING JOURNEY ================= -->
+      <section id="journey" class="section section-alt" aria-labelledby="journey-title">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="section-number" aria-hidden="true">04</p>
+            <h2 id="journey-title" class="section-title">Learning Journey</h2>
+            <p class="section-intro">
+              I learn by studying, building and improving a little every day.
+            </p>
+          </div>
+
+          <ol class="timeline">
+            <li class="timeline-item reveal">
+              <h3>Software Development</h3>
+              <p>Studying Software Development at BYU-Idaho through BYU-Pathway Worldwide.</p>
+            </li>
+            <li class="timeline-item reveal">
+              <h3>Frontend Development</h3>
+              <p>Building responsive, accessible interfaces with HTML and CSS.</p>
+            </li>
+            <li class="timeline-item reveal">
+              <h3>JavaScript and React</h3>
+              <p>Adding interactivity with JavaScript and learning to structure apps with React.</p>
+            </li>
+            <li class="timeline-item reveal">
+              <h3>Personal Projects</h3>
+              <p>Learning consistently by building real websites and improving them over time.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ================= CONTACT ================= -->
+      <section id="contact" class="section" aria-labelledby="contact-title">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="section-number" aria-hidden="true">05</p>
+            <h2 id="contact-title" class="section-title">Contact</h2>
+            <p class="section-intro">
+              Interested in working together or want to say hello? Get in touch.
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <ul class="contact-list reveal">
+              <li>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+                <!-- TODO: replace with your professional email -->
+                <span>your-professional-email@example.com (placeholder)</span>
+              </li>
+              <li>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                </svg>
+                <a href="https://github.com/prince-aleme-dzoumbou" target="_blank" rel="noopener noreferrer">
+                  github.com/prince-aleme-dzoumbou
+                </a>
+              </li>
+              <li>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                  <rect x="2" y="9" width="4" height="12" />
+                  <circle cx="4" cy="4" r="2" />
+                </svg>
+                <a href="https://linkedin.com/in/princedzoumbou" target="_blank" rel="noopener noreferrer">
+                  linkedin.com/in/princedzoumbou
+                </a>
+              </li>
+            </ul>
+
+            <form id="contact-form" class="card contact-form reveal" novalidate>
+              <p class="form-notice">
+                Demo form: it checks your entries but does not send messages
+                yet. A form service (for example Formspree or EmailJS) must be
+                connected first.
+              </p>
+
+              <div class="form-field">
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" autocomplete="name" aria-describedby="name-error" />
+                <p id="name-error" class="field-error" aria-live="polite"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-error" />
+                <p id="email-error" class="field-error" aria-live="polite"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="subject">Subject</label>
+                <input id="subject" name="subject" type="text" aria-describedby="subject-error" />
+                <p id="subject-error" class="field-error" aria-live="polite"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="5" aria-describedby="message-error"></textarea>
+                <p id="message-error" class="field-error" aria-live="polite"></p>
+              </div>
+
+              <button type="submit" class="btn btn-primary">Validate Form</button>
+
+              <p id="form-success" class="form-success" role="status" hidden>
+                All fields are valid. No message was sent because no submission
+                service is connected yet.
+              </p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>&copy; <span id="current-year">2026</span> Prince Alème Dzoumbou. All rights reserved.</p>
+
+        <nav aria-label="Footer navigation">
+          <ul class="footer-nav">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <ul class="social-list" aria-label="Social links">
+          <li>
+            <a
+              href="https://github.com/prince-aleme-dzoumbou"
+              class="social-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub profile (opens in a new tab)"
+            >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://linkedin.com/in/princedzoumbou"
+              class="social-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn profile (opens in a new tab)"
+            >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect x="2" y="9" width="4" height="12" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+  </body>
 </html>
